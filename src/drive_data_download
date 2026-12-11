@@ -1,3 +1,0 @@
-gdown $1 -O data.zip
-unzip data.zip -d './'$2 > /dev/null
-rm data.zip > /dev/null

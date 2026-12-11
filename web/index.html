@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SHEL – Jass card detection and score keeping</title>
+    <meta
+      name="description"
+      content="Detects Jass playing cards live in your browser with a YOLO model trained on synthetic data, and keeps the score."
+    />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🃏</text></svg>" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>SHEL <span>Jass card detection and score keeping</span></h1>
+      <p>
+        A YOLO model, trained only on synthetic images, recognizes the 36 cards of Jass as it is
+        played in Vorarlberg, and keeps the score. Everything runs in your browser: camera
+        images never leave your device.
+        <a href="https://github.com/Moikii/SHEL">How it works, code and experiments on GitHub</a>
+      </p>
+    </header>
+
+    <main>
+      <section class="viewer">
+        <div class="sources">
+          <button id="camera-button" class="primary" disabled>Start camera</button>
+          <select id="camera-select" hidden aria-label="Camera"></select>
+          <label class="button" id="upload-label">
+            Upload photo <input id="upload" type="file" accept="image/*" hidden />
+          </label>
+        </div>
+        <div class="stage">
+          <canvas id="view" width="960" height="720"></canvas>
+          <p id="placeholder">Start the camera, upload a photo or pick an example below.</p>
+        </div>
+        <p id="status" role="status">Loading the model …</p>
+        <div class="examples" id="examples" aria-label="Example images"></div>
+      </section>
+
+      <section class="game">
+        <h2>Score keeping</h2>
+        <form id="settings">
+          <label>Trump <select id="trump"></select></label>
+          <label>Players <select id="players"></select></label>
+          <label class="check"><input type="checkbox" id="teams" checked /> Teams (1 &amp; 3 vs. 2 &amp; 4)</label>
+          <details>
+            <summary>Detection settings</summary>
+            <label>Confidence <input type="range" id="confidence" min="0.2" max="0.95" step="0.05" value="0.5" /> <output id="confidence-value">0.50</output></label>
+            <label>Stable frames <input type="range" id="stable-frames" min="1" max="10" value="3" /> <output id="stable-value">3</output></label>
+            <small>A card counts as played once it was seen in this many frames in a row.</small>
+          </details>
+          <button id="game-button" class="primary" type="submit">Start game</button>
+        </form>
+
+        <div id="scoreboard" hidden>
+          <div id="standings" class="standings"></div>
+          <p id="winner" class="winner" hidden></p>
+          <h3>Current trick <small id="next-player"></small></h3>
+          <ol id="current-trick" class="cards"></ol>
+          <h3>Tricks</h3>
+          <table>
+            <thead><tr><th>#</th><th>Cards</th><th>Won by</th><th>Points</th></tr></thead>
+            <tbody id="tricks"></tbody>
+          </table>
+          <form id="bonus" class="bonus">
+            <h3>Weis / Stöck</h3>
+            <select id="bonus-player" aria-label="Player"></select>
+            <input id="bonus-points" type="number" min="1" step="1" value="20" aria-label="Points" />
+            <button type="submit">Add</button>
+          </form>
+        </div>
+
+        <details class="help">
+          <summary>How to play</summary>
+          <ol>
+            <li>Choose the trump, the number of players and whether you play in teams, then start the game.</li>
+            <li>Put the cards of each trick in front of the camera one after another, in playing order. Cards of earlier tricks may stay on the table.</li>
+            <li>Without a camera: upload one photo after each played card.</li>
+            <li>Weis and Stöck, which the camera can't see, can be added by hand.</li>
+          </ol>
+        </details>
+      </section>
+    </main>
+
+    <footer>
+      Card designs © Piatnik. Built with Ultralytics YOLO and ONNX Runtime Web.
+      <a href="https://github.com/Moikii/SHEL">Source on GitHub</a>
+    </footer>
+  </body>
+</html>

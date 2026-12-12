@@ -1,0 +1,69 @@
+[project]
+name = "shel"
+version = "1.0.0"
+description = "Synthetic training data, YOLO card detection and live score keeping in the browser for the card game Jass as played in Vorarlberg."
+readme = "README.md"
+authors = [{ name = "Matthias Moik" }]
+requires-python = ">=3.12"
+
+# Core: dataset generation.
+dependencies = [
+    "numpy>=1.26",
+    "opencv-python>=4.9",
+    "imutils>=0.5.4",
+    "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+# Training, evaluation and ONNX export, with CUDA PyTorch on Linux / Windows.
+train = [
+    "ultralytics>=8.3",
+    "torch>=2.5",
+    "torchvision>=0.20",
+    "pandas>=2.1",
+    "matplotlib>=3.8",
+    "onnx>=1.17",
+    "onnxslim>=0.1.50",
+]
+
+[project.scripts]
+shel = "shel.cli:main"
+
+[project.urls]
+Repository = "https://github.com/Moikii/SHEL"
+Demo = "https://moikii.github.io/SHEL/"
+Video = "https://www.youtube.com/watch?v=WZPn0D6OPzg"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.8",
+]
+
+# CUDA build of PyTorch on Linux and Windows; macOS uses the normal build from PyPI.
+[tool.uv.sources]
+torch = { index = "pytorch-cuda", marker = "sys_platform == 'linux' or sys_platform == 'win32'" }
+torchvision = { index = "pytorch-cuda", marker = "sys_platform == 'linux' or sys_platform == 'win32'" }
+
+[[tool.uv.index]]
+name = "pytorch-cuda"
+url = "https://download.pytorch.org/whl/cu132"
+explicit = true
+
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/shel"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "SIM", "PTH"]
+

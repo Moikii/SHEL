@@ -226,7 +226,7 @@ docs/course/                 # the original course submissions and final report
 uv sync                          # without the training dependencies
 uv run pytest
 uv run ruff check . && uv run ruff format --check .
-node --test web/                 # tests of the Jass rules and the score keeping
+node --test "web/*.test.js"      # tests of the Jass rules and the score keeping
 ```
 
 GitHub Actions runs all of these on every push ([`ci.yml`](.github/workflows/ci.yml)) and

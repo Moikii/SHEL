@@ -29,4 +29,4 @@ jobs:
         with:
           node-version: 24
       - name: Test the Jass rules and score keeping
-        run: node --test web/
+        run: node --test "web/*.test.js"

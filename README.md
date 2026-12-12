@@ -164,7 +164,7 @@ either download it from the [latest release](https://github.com/Moikii/SHEL/rele
 train your own (see below).
 
 ```bash
-gh release download --repo Moikii/SHEL --pattern "shel.*" --dir web/model
+gh release download --repo Moikii/SHEL --pattern shel.onnx --pattern shel.json --dir web/model
 python -m http.server --directory web
 ```
 
